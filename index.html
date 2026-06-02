@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>背單字學習卡</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">背單字學習卡</div>
+      <nav>
+        <button id="nav-card" class="nav-btn active">記憶卡片</button>
+        <button id="nav-manage" class="nav-btn">管理單字</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="view-card" class="view active-view">
+        <div class="card-area">
+          <div class="card" id="vocab-card">
+            <div class="card-face card-front" id="card-front">
+              <div class="card-content">
+                <div class="card-label">英文單字</div>
+                <div class="card-title" id="word-front">loading</div>
+              </div>
+            </div>
+            <div class="card-face card-back" id="card-back">
+              <div class="card-content">
+                <div class="card-label">單字解析</div>
+                <div class="detail-row"><span>翻譯：</span><span id="word-translation"></span></div>
+                <div class="detail-row"><span>詞性：</span><span id="word-pos"></span></div>
+                <div class="detail-row"><span>例句：</span><span id="word-example"></span></div>
+                <div class="detail-row"><span>字根分析：</span><span id="word-root"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-bar">
+          <button id="prev-word" class="control-btn">上一個</button>
+          <button id="flip-card" class="control-btn">翻頁</button>
+          <button id="next-word" class="control-btn">下一個</button>
+        </div>
+      </section>
+
+      <section id="view-manage" class="view">
+        <div class="manage-grid">
+          <div class="manage-panel">
+            <h2>新增單字</h2>
+            <label>英文單字
+              <input type="text" id="input-word" placeholder="輸入英文單字" />
+            </label>
+            <label>翻譯
+              <input type="text" id="input-translation" placeholder="例：測試" />
+            </label>
+            <label>詞性
+              <input type="text" id="input-pos" placeholder="例：noun" />
+            </label>
+            <label>例句
+              <textarea id="input-example" placeholder="例句內容"></textarea>
+            </label>
+            <label>字根分析
+              <textarea id="input-root" placeholder="例如：tele + phone"></textarea>
+            </label>
+            <div class="button-row">
+              <button id="auto-fill" class="action-btn">自動填入</button>
+              <button id="add-word" class="action-btn primary">新增單字</button>
+            </div>
+            <p class="hint">點擊「自動填入」會自動呼叫 API，嘗試補上翻譯、詞性、例句與字根分析。</p>
+            <div id="manage-message" class="message"></div>
+          </div>
+
+          <div class="word-list-panel">
+            <h2>單字清單</h2>
+            <div id="word-list" class="word-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
